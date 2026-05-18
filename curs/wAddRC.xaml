@@ -1,0 +1,75 @@
+﻿<Window x:Class="curs.wAddRC"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:curs"
+        mc:Ignorable="d"
+        Title="wAddRC" Height="520" Width="500" ResizeMode="NoResize" Loaded="Window_Loaded"> 
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition/>
+            <RowDefinition Height="70"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="Продукт:" Height="50" FontSize="20" VerticalContentAlignment="Center" Margin="25,0,0,0" />
+            <ComboBox x:Name="cbDish" FontSize="18" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="50" Width="250" Margin="15,0,0,0" SelectionChanged="cbDish_SelectionChanged"/>
+            <Button x:Name="btnAddIngredient" Height="70" Margin="25,0,0,0" Click="btnAddIngredient_Click">
+                <Button.Content>
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Добавить" FontSize="16"/>
+                        <Image Source="/Images/ingredients.ico" Width="45"/>
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+        </StackPanel>
+        <ListView x:Name="listView" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Width="120" >
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox x:Name="tbCount" Width="100" TextAlignment="Center" FontSize="14" TextWrapping="Wrap" MaxLength="5" Visibility="Hidden" PreviewKeyDown="tbCount_PreviewKeyDown"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                        <GridViewColumn.Header>
+                            <TextBlock Text="Количество" HorizontalAlignment="Left"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
+                    <GridViewColumn Width="100" >
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Note}" TextAlignment="Left" FontSize="14" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                        <GridViewColumn.Header>
+                            <TextBlock Text="Ед. измерения" HorizontalAlignment="Left"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
+                    <GridViewColumn Width="210" >
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ProductName}" TextAlignment="Left" FontSize="14" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                        <GridViewColumn.Header>
+                            <TextBlock Text="Ингредиент" HorizontalAlignment="Left"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
+                    <GridViewColumn Width="50" >
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox x:Name="cb" Click="cb_Click" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <StackPanel Orientation="Horizontal" Grid.Row="2">
+            <Button x:Name="btnCancel" Width="205" Height="50" Content="Отмена" FontSize="18" IsCancel="True" Margin="30,10,0,10" Click="btnCancel_Click"/>
+            <Button x:Name="btnEnter" Width="205" Height="50" Content="Добавить" FontSize="18" Margin="30,10,0,10" Click="btnEnter_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

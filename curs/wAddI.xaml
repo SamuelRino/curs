@@ -1,0 +1,33 @@
+﻿<Window x:Class="curs.wAddI"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:curs"
+        mc:Ignorable="d"
+        Title="wAddI" Height="270" Width="300" ResizeMode="NoResize" Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <TextBox x:Name="tbName" Text="{Binding ProductName}" Margin="50,15" FontSize="16" VerticalContentAlignment="Center"/>
+        <Button x:Name="btnUp" Grid.Row="1" Margin="15,15,250,40" FontSize="16" Click="Up_Click">
+            <Image Source="/Images/up.ico" />
+        </Button>
+        <Button x:Name="btnDown" Grid.Row="1" Margin="15,40,250,15" FontSize="16" Click="Down_Click">
+            <Image Source="/Images/down.ico" />
+        </Button>
+        <TextBox x:Name="tbUnit" Grid.Row="1" Margin="50,15,205,15" IsReadOnly="True" FontSize="14" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+        <ComboBox x:Name="cbNote" Grid.Row="1" Margin="115,15,50,15" FontSize="16" VerticalContentAlignment="Center" SelectionChanged="cbNote_SelectionChanged">
+            <ComboBoxItem Content="Килограммы"/>
+            <ComboBoxItem Content="Литры"/>
+            <ComboBoxItem Content="Штуки"/>
+        </ComboBox>
+        <StackPanel Orientation="Horizontal" Grid.Row="2">
+            <Button Content="Добавить" Width="85" Height="50" Margin="50,15,0,10" FontSize="16" IsDefault="True" Click="Add_Click"/>
+            <Button Content="Отмена" Width="85" Height="50" Margin="30,15,0,10" FontSize="16" IsCancel="True" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
